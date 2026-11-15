@@ -330,10 +330,21 @@ endif
 
 " Use clangd
 if executable('clangd')
+    function! s:FindCProjectRoot() abort
+        let s:parentFileDirectory = lsp#utils#find_nearest_parent_file_directory(lsp#utils#get_buffer_path(), ['.clangd', 'Makefile', '.clangd-format', '.git'])
+
+        if !empty(s:parentFileDirectory)
+            return s:parentFileDirectory
+        else
+            return expand('%:p:h')
+        endif
+    endfunction
+
     autocmd User lsp_setup call lsp#register_server({
                 \ 'name': 'clangd',
                 \ 'cmd': {server_info -> ['clangd']},
                 \ 'allowlist': ['c', 'cpp'],
+                \ 'root_uri': {server_info -> lsp#utils#path_to_uri(s:FindCProjectRoot())},
                 \ })
 
     autocmd FileType c setlocal omnifunc=lsp#complete
