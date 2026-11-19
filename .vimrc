@@ -56,6 +56,7 @@ set guioptions-=R
 set guioptions-=l
 set guioptions-=L
 set guioptions-=b
+set guioptions-=T
 
 " Clipboard settings if +clipboard
 if has('clipboard')
