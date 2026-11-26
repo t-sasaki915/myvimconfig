@@ -11,6 +11,7 @@ Plug 'prabirshrestha/async.vim'
 Plug 'prabirshrestha/asyncomplete.vim'
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
 Plug 'prabirshrestha/asyncomplete-omni.vim'
+Plug 'preservim/nerdtree'
 
 call plug#end()
 
@@ -57,6 +58,11 @@ set guioptions-=l
 set guioptions-=L
 set guioptions-=b
 set guioptions-=T
+
+nnoremap <Up> gk
+nnoremap <Down> gj
+inoremap <Up> <C-o>gk
+inoremap <Down> <C-o>gj
 
 " Clipboard settings if +clipboard
 if has('clipboard')
@@ -363,6 +369,35 @@ if executable('clangd')
 endif
 
 " End: C Settings
+
+" Start: Scala Settings
+
+if executable("metals")
+    let s:metalsExecutable = has('win32') ? 'metals.bat' : 'metals'
+    autocmd User lsp_setup call lsp#register_server({
+                \ 'name': 'metals',
+                \ 'cmd': {server_info -> [s:metalsExecutable]},
+                \ 'initialization_options': {
+                \     'rootPatterns': ['build.sbt']
+                \ },
+                \ 'whitelist': ['scala', 'sbt'],
+                \})
+    
+    autocmd FileType scala setlocal omnifunc=lsp#complete
+    autocmd FileType sbt setlocal omnifunc=lsp#complete
+
+    autocmd FileType scala set colorcolumn=100
+    autocmd FileType sbt set colorcolumn=100
+
+    autocmd FileType scala nnoremap <buffer> gd :LspDefinition<CR>
+    autocmd FileType scala nnoremap <buffer> gh :LspHover<CR>
+    autocmd FileType scala nnoremap <buffer> gr :LspReferences<CR>
+    autocmd FileType sbt nnoremap <buffer> gd :LspDefinition<CR>
+    autocmd FileType sbt nnoremap <buffer> gh :LspHover<CR>
+    autocmd FileType sbt nnoremap <buffer> gr :LspReferences<CR>
+endif
+
+" End: Scala Settings
 
 " Start: JavaScript Settings
 
