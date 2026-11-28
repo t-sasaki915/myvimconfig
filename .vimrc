@@ -64,6 +64,8 @@ nnoremap <Down> gj
 inoremap <Up> <C-o>gk
 inoremap <Down> <C-o>gj
 
+let g:projectRoot = getcwd()
+
 " Clipboard settings if +clipboard
 if has('clipboard')
     " For gVIM on Windows
@@ -156,7 +158,17 @@ function! TermHere() abort
     endif
 endfunction
 
-command! -bang Dir execute 'edit<bang> %:p:h'
+function! Dir(bang) abort
+    let l:file_dir = expand('%:p:h')
+
+    if a:bang
+        execute 'edit! ' .fnameescape(g:projectRoot)
+    else
+        execute 'edit ' .fnameescape(g:projectRoot)
+    endif
+endfunction
+
+command! -bang Dir call Dir(<bang>0)
 command! -nargs=1 -bang DirEdit execute 'edit<bang> %:p:h/' . fnameescape(<q-args>)
 command! TermHere call TermHere()
 command! Home execute 'tabnew $HOME'
