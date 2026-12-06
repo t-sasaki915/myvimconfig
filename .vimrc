@@ -407,6 +407,8 @@ if executable("metals")
     autocmd FileType sbt nnoremap <buffer> gd :LspDefinition<CR>
     autocmd FileType sbt nnoremap <buffer> gh :LspHover<CR>
     autocmd FileType sbt nnoremap <buffer> gr :LspReferences<CR>
+
+    autocmd BufWritePre *.scala LspDocumentFormatSync
 endif
 
 " End: Scala Settings
